@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сезим — Кыз Узатуу 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --rose: #E8748A;
+  --peach: #F2A07B;
+  --blush: #F9DDD5;
+  --cream: #FEF6F1;
+  --gold: #C9965A;
+  --gold-light: #E8C48A;
+  --dark: #dd4a96;
+  --mid: #C4718A;
+  --text: #e0498d;
+}
+html{scroll-behavior:smooth;}
+body{
+  background: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text);
+  max-width: 520px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* FLOATING PETALS */
+.petals{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.petal{
+  position:absolute;
+  top:-60px;
+  font-size:16px;
+  animation: fall linear infinite;
+  opacity:0;
+}
+@keyframes fall{
+  0%{opacity:0; transform:translateY(0) rotate(0deg);}
+  10%{opacity:0.7;}
+  90%{opacity:0.4;}
+  100%{opacity:0; transform:translateY(110vh) rotate(720deg);}
+}
+
+/* HERO */
+.hero{position:relative; width:100%; z-index:1;}
+.hero img{
+  width:100%; height:88vh;
+  object-fit:cover; object-position:center 20%;
+  display:block;
+  filter: brightness(0.88) saturate(1.1);
+}
+.hero-overlay{
+  position:absolute; bottom:0; left:0; right:0;
+  background: linear-gradient(to top, rgba(92,45,58,0.9) 0%, rgba(92,45,58,0.3) 60%, transparent 100%);
+  padding: 60px 24px 32px;
+  text-align:center;
+}
+.hero-tag{
+  font-size:20px; letter-spacing:10px; text-transform:uppercase;
+  color: var(--gold-light); margin-bottom:12px;
+  animation: fadeUp 1s ease 0.3s both;
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(52px,14vw,88px);
+  font-weight:350; font-style:italic;
+  color:#fff; line-height:1;
+  animation: fadeUp 1s ease 0.6s both;
+  text-shadow: 0 2px 20px rgba(92,45,58,0.4);
+}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px; font-style:italic;
+  color:rgba(255,255,255,0.8);
+  margin-top:10px;
+  animation: fadeUp 1s ease 0.9s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+/* MUSIC PLAYER */
+.music-bar{
+  background: linear-gradient(135deg, var(--dark), var(--mid));
+  padding:16px 24px;
+  display:flex; align-items:center; gap:14px;
+  z-index:10; position:relative;
+}
+.music-btn{
+  width:46px; height:46px; border-radius:50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  box-shadow: 0 4px 15px rgba(201,150,90,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.music-btn:hover{transform:scale(1.08); box-shadow:0 6px 20px rgba(201,150,90,0.5);}
+.music-btn svg{fill:#fff; width:18px; height:18px; margin-left:2px;}
+.music-btn.playing svg.play{display:none;}
+.music-btn:not(.playing) svg.pause{display:none;}
+.music-info{flex:1; min-width:0;}
+.music-title{
+  font-size:14px; font-weight:500; color:#fff;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.music-artist{font-size:10px; color:rgba(255,255,255,0.6); margin-top:2px;}
+.music-progress{
+  width:100%; height:3px; background:rgba(255,255,255,0.2);
+  border-radius:2px; margin-top:8px; cursor:pointer; overflow:hidden;
+}
+.music-progress-bar{
+  height:100%; width:0%;
+  background: linear-gradient(90deg, var(--gold), var(--peach));
+  border-radius:2px; transition: width 0.5s linear;
+}
+.music-time{font-size:10px; color:rgba(255,255,255,0.5); flex-shrink:0;}
+
+/* DATE RIBBON */
+.date-ribbon{
+  background: linear-gradient(135deg, var(--rose), var(--peach));
+  padding:18px 24px;
+  display:flex; justify-content:center; gap:0;
+  position:relative; z-index:1;
+}
+.date-ribbon::before{
+  content:''; position:absolute; top:0; left:0; right:0; bottom:0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E");
+}
+.d-item{text-align:center; padding:0 20px; position:relative; z-index:1;}
+.d-item+.d-item{border-left:1px solid rgba(255,255,255,0.3);}
+.d-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px; font-weight:300; color:#fff; line-height:1;
+}
+.d-lbl{font-size:8px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.75); margin-top:3px;}
+
+/* SECTIONS */
+.section{padding:36px 24px; position:relative; z-index:1;}
+.section-alt{background: linear-gradient(180deg, #FBE8E4 0%, var(--blush) 100%);}
+
+/* ORNAMENT LINE */
+.orn-line{
+  display:flex; align-items:center; gap:12px;
+  max-width:220px; margin:0 auto 28px;
+}
+.orn-line hr{flex:1; border:none; border-top:1px solid rgba(201,150,90,0.35);}
+.orn-char{color:var(--gold); font-size:14px;}
+
+/* TEXT STYLES */
+.poem{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px; line-height:2.3;
+  color: var(--dark);
+  text-align:center;
+  font-weight:500;
+}
+.poem em{color:var(--rose); font-style:italic;}
+.poem + .poem{margin-top:28px;}
+
+.invite-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px; line-height:1.9;
+  color: var(--dark);
+  text-align:center; font-weight:500;
+}
+
+/* COUNTDOWN */
+.countdown{
+  background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 100%);
+  padding:36px 20px; text-align:center; z-index:1; position:relative;
+  overflow:hidden;
+}
+.countdown::before{
+  content:'🌸'; position:absolute; font-size:80px;
+  opacity:0.04; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.cd-label{
+  font-size:9px; letter-spacing:4px; text-transform:uppercase;
+  color:var(--gold-light); margin-bottom:24px;
+}
+.cd-grid{display:flex; justify-content:center; gap:8px; flex-wrap:wrap;}
+.cd-item{
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(201,150,90,0.2);
+  border-radius:12px; padding:14px 10px; min-width:68px;
+  transition: transform 0.1s;
+}
+.cd-item.tick{transform:scale(1.06);}
+.cd-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px; font-weight:300; color:#fff; line-height:1; display:block;
+}
+.cd-unit{font-size:8px; letter-spacing:2px; text-transform:uppercase; color:var(--gold-light); margin-top:4px;}
+
+/* ADDRESS */
+.address-card{
+  background:#fff;
+  border:1px solid rgba(201,150,90,0.25);
+  border-radius:16px; padding:22px 20px; text-align:center; margin:0 auto;
+  max-width:380px;
+}
+.address-icon{font-size:26px; margin-bottom:8px;}
+.address-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px; font-style:italic; color:var(--dark); line-height:1.8;
+}
+.map-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:16px; padding:11px 26px;
+  background: linear-gradient(135deg, var(--rose), var(--peach));
+  border-radius:30px; color:#fff;
+  font-family:'Montserrat',sans-serif; font-size:10px;
+  font-weight:500; letter-spacing:2px; text-transform:uppercase;
+  text-decoration:none;
+  box-shadow: 0 4px 14px rgba(232,116,138,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.map-btn:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(232,116,138,0.45);}
+
+/* PARENTS */
+.parents-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,8vw,44px); font-weight:300;
+  color: var(--dark); text-align:center; line-height:1.3;
+}
+.parents-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic; font-size:19px;
+  color:var(--mid); text-align:center; margin-top:8px;
+}
+
+/* FOOTER */
+footer{
+  background: linear-gradient(135deg, var(--dark), var(--mid));
+  text-align:center; padding:32px 24px; position:relative; z-index:1;
+}
+.footer-flowers{font-size:22px; letter-spacing:6px; margin-bottom:10px; display:block;}
+footer p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px; font-style:italic;
+  color:rgba(254,246,241,0.75);
+}
+
+/* SECTION TITLE */
+.s-title{
+  font-size:11px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gold); text-align:center; margin-bottom:20px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<section class="hero">
+  <img src="photo.jpg" alt="Сезим">
+  <div class="hero-overlay">
+    <p class="hero-tag">Кыз Узатуу</p>
+    <h1 class="hero-name">Сезим</h1>
+  </div>
+</section>
+
+<div class="music-bar">
+  <button class="music-btn" id="playBtn" onclick="togglePlay()">
+    <svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+  </button>
+  <div class="music-info">
+    <div class="music-title">Эрке кызым</div>
+    <div class="music-artist">Анжелика</div>
+    <div class="music-progress" onclick="seekMusic(event)">
+      <div class="music-progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+  <div class="music-time" id="musicTime">0:00</div>
+</div>
+
+<div class="date-ribbon">
+  <div class="d-item"><div class="d-num">21</div><div class="d-lbl">Июль</div></div>
+  <div class="d-item"><div class="d-num">2026</div><div class="d-lbl">Жыл</div></div>
+  <div class="d-item"><div class="d-num">18:00</div><div class="d-lbl">Убактысы</div></div>
+</div>
+
+<section class="section" style="text-align:center;">
+  <div class="orn-line"><hr><span class="orn-char">✦</span><hr></div>
+  <p class="poem">
+    Аздектеп кызды чоңойтуу,<br>
+    ата-эненин парзы экен.<br>
+    Бойго жетсе кызды узатуу,<br>
+    эзелтен келген салт экен.
+  </p>
+  <p class="poem">
+    Барктап келген улуу салтты элибиз,<br>
+    кыз узатуу аземине келиңиз.<br>
+    Салтанаттуу ак дасторкон үстүндө<br>
+    бакыт каалап батаңызды бериңиз.
+  </p>
+</section>
+
+<section class="countdown">
+  <p class="cd-label">Тойго чейин калды</p>
+  <div class="cd-grid">
+    <div class="cd-item" id="box-d"><span class="cd-num" id="cd-days">--</span><div class="cd-unit">күн</div></div>
+    <div class="cd-item" id="box-h"><span class="cd-num" id="cd-hours">--</span><div class="cd-unit">саат</div></div>
+    <div class="cd-item" id="box-m"><span class="cd-num" id="cd-mins">--</span><div class="cd-unit">мүнөт</div></div>
+    <div class="cd-item" id="box-s"><span class="cd-num" id="cd-secs">--</span><div class="cd-unit">секунд</div></div>
+  </div>
+</section>
+
+<section class="section" style="text-align:center;">
+  <p class="s-title">Жайгашкан жер</p>
+  <div class="address-card">
+    <div class="address-icon">📍</div>
+    <div class="address-text">Ысык-Ата району,<br>Кеңеш айылы,<br>Т. Осмонов көчөсү, 71</div>
+    <a class="map-btn" href="https://2gis.kg/bishkek/geo/15763234395153191/74.943361,42.899548" target="_blank">🗺 Картаны ачуу</a>
+  </div>
+</section>
+
+<section class="section section-alt" style="text-align:center;">
+  <p class="s-title">Той ээлери</p>
+  <div class="orn-line"><hr><span class="orn-char">✦</span><hr></div>
+  <p class="parents-name">Кенжебек &amp; Айдай</p>
+  <p class="parents-sub">Биз сизди күтөбүз! 🌸</p>
+</section>
+
+<footer>
+  <span class="footer-flowers">🌸 🌸 🌸</span>
+</footer>
+
+<audio id="audio" preload="none">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// AUTOPLAY on first touch/click
+document.addEventListener('click', function startAudio(){
+  audio.currentTime = 30;
+  audio.play().then(function(){
+    btn.classList.add('playing');
+  }).catch(function(){});
+  document.removeEventListener('click', startAudio);
+}, {once: true});
+
+document.addEventListener('touchstart', function startAudioTouch(){
+  audio.currentTime = 30;
+  audio.play().then(function(){
+    btn.classList.add('playing');
+  }).catch(function(){});
+  document.removeEventListener('touchstart', startAudioTouch);
+}, {once: true});
+
+// PETALS
+var emojis = ['🌸','🌺','✿','❀'];
+var container = document.getElementById('petals');
+for(var i=0;i<18;i++){
+  var p = document.createElement('div');
+  p.className='petal';
+  p.textContent = emojis[i%emojis.length];
+  p.style.left = (Math.random()*100)+'%';
+  p.style.fontSize = (12+Math.random()*14)+'px';
+  var dur = 6+Math.random()*10;
+  var delay = Math.random()*12;
+  p.style.animation = 'fall '+dur+'s linear '+delay+'s infinite';
+  container.appendChild(p);
+}
+
+// COUNTDOWN
+function pad(n){return String(n).padStart(2,'0');}
+var prevSec = -1;
+function updateCD(){
+  var target = new Date('2026-07-21T15:00:00');
+  var now = new Date();
+  var diff = target - now;
+  if(diff<=0){
+    ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(function(id){document.getElementById(id).textContent='00';});
+    return;
+  }
+  var d=Math.floor(diff/86400000);
+  var h=Math.floor((diff%86400000)/3600000);
+  var m=Math.floor((diff%3600000)/60000);
+  var s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-days').textContent=pad(d);
+  document.getElementById('cd-hours').textContent=pad(h);
+  document.getElementById('cd-mins').textContent=pad(m);
+  document.getElementById('cd-secs').textContent=pad(s);
+  if(s!==prevSec){
+    var box=document.getElementById('box-s');
+    box.classList.add('tick');
+    setTimeout(function(){box.classList.remove('tick');},150);
+    prevSec=s;
+  }
+}
+updateCD();
+setInterval(updateCD,1000);
+
+// MUSIC PLAYER
+var audio = document.getElementById('audio');
+var btn = document.getElementById('playBtn');
+var bar = document.getElementById('progressBar');
+var timeEl = document.getElementById('musicTime');
+
+var startedOnce = false;
+function togglePlay(){
+  if(audio.paused){
+    if(!startedOnce){ audio.currentTime = 30; startedOnce = true; }
+    audio.play();
+    btn.classList.add('playing');
+  } else {
+    audio.pause();
+    btn.classList.remove('playing');
+  }
+}
+audio.addEventListener('timeupdate', function(){
+  if(audio.duration){
+    bar.style.width = (audio.currentTime/audio.duration*100)+'%';
+    var m=Math.floor(audio.currentTime/60);
+    var s=Math.floor(audio.currentTime%60);
+    timeEl.textContent = m+':'+(s<10?'0':'')+s;
+  }
+});
+audio.addEventListener('ended',function(){
+  btn.classList.remove('playing');
+  bar.style.width='0%';
+  timeEl.textContent='0:00';
+});
+function seekMusic(e){
+  if(!audio.duration) return;
+  var rect=e.currentTarget.getBoundingClientRect();
+  audio.currentTime = ((e.clientX-rect.left)/rect.width)*audio.duration;
+}
+
+</script>
+</body>
+</html>
